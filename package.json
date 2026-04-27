@@ -1,0 +1,20 @@
+{
+  "name": "kamsa-daily-audit",
+  "version": "2.1.0",
+  "private": true,
+  "description": "증권감사 일일 뉴스 브리핑 자동화 — Claude Code Scheduled Task용",
+  "scripts": {
+    "setup": "npm install",
+    "plan": "node prepare_briefing_run.js",
+    "setup:publish-token": "node setup_publish_token.js",
+    "collect": "node collect.js",
+    "build:email": "node build_email.js",
+    "validate": "node validate_outputs.js",
+    "publish": "node publish_outputs.js",
+    "send": "node send_email.js",
+    "test": "node test_audit_briefing.js"
+  },
+  "dependencies": {
+    "nodemailer": "^8.0.5"
+  }
+}

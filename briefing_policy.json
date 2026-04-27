@@ -1,0 +1,97 @@
+{
+  "version": "2026-04-27-broad-discovery-v1",
+  "timezone": "Asia/Seoul",
+  "normalWindow": {
+    "start": "previous calendar day 00:00:00+09:00 inclusive",
+    "end": "current calendar day 00:00:00+09:00 exclusive"
+  },
+  "forbiddenUrls": [
+    "news.google.com",
+    "news.google.com/rss",
+    "/rss/articles/",
+    "URLs with an oc query parameter",
+    "portal or redirect-only links without a real publisher URL"
+  ],
+  "discoverySweep": [
+    "증권 금감원 최근",
+    "금감원 증권사 최근",
+    "금감원 금융투자 최근",
+    "증권사 경영유의 금감원 최근",
+    "금융투자회사 광고 금감원 최근",
+    "증권사 내부감사 감사위원 내부통제 최근",
+    "금융투자회사 임직원 매매 내부통제 최근"
+  ],
+  "dateSpecificFallbackTemplates": [
+    "{reportDate} 금감원 증권",
+    "{reportDate} 증권사 금감원",
+    "{reportDate} 금융투자 금감원",
+    "{reportDate} 발행어음 금감원 증권사",
+    "{reportDate} 삼성증권 발행어음",
+    "{reportDate} 초대형 IB 발행어음 인가",
+    "{reportDate} 금융위 발행어음 인가 증권사",
+    "{reportDate} 증권선물위원회 제재안 증권사",
+    "{reportDate} 경영유의 금감원 증권사",
+    "{reportDate} 금융투자회사 광고 금감원",
+    "{reportDate} 증권사 내부통제 금감원",
+    "{reportDate} 단일종목 레버리지 ETF 임직원 매매",
+    "{reportDate} 금융투자회사 표준내부통제기준",
+    "{reportDate} 금융투자협회 공문 임직원 매매",
+    "{reportDate} 증권사 전산장애 MTS HTS",
+    "{reportDate} 자본시장법 금융투자업규정 금감원"
+  ],
+  "queryGroups": [
+    {
+      "category": "CAT1",
+      "label": "제재·행정처분",
+      "base": "증권사 제재 과징금 검사 처분 최근",
+      "expansion": "금감원 금융위 증권사 경영유의 현장검사 테마검사 최근",
+      "mustReviewTerms": ["과징금", "과태료", "경영유의", "현장검사", "테마검사", "등록취소", "영업정지"]
+    },
+    {
+      "category": "CAT2",
+      "label": "수사·사법처리",
+      "base": "증권사 기소 횡령 시세조종 불공정거래 최근",
+      "expansion": "검찰 경찰 증권사 임직원 횡령 배임 미공개정보 이용 최근",
+      "mustReviewTerms": ["시세조종", "불공정거래", "미공개정보", "횡령", "배임", "구속", "판결"]
+    },
+    {
+      "category": "CAT3",
+      "label": "내부통제·컴플라이언스",
+      "base": "증권사 불완전판매 내부통제 AML KYC 최근",
+      "expansion": "증권사 광고심사 ETF 과장광고 캡티브 영업점 상품판매 임직원매매 표준내부통제기준 최근",
+      "mustReviewTerms": ["광고", "핀플루언서", "ETF", "ELW", "커버드콜", "월배당", "단일종목 레버리지 ETF", "임직원 매매", "표준내부통제기준", "금융투자협회 공문", "캡티브", "내부감사", "감사위원", "준법감시", "소비자보호", "영업점", "판매자료", "설명의무"]
+    },
+    {
+      "category": "CAT4",
+      "label": "건전성·리스크",
+      "base": "증권사 NCR 건전성 PF 유동성 부실 최근",
+      "expansion": "종합금융투자사업자 발행어음 IMA 해외 사모대출 PF 유동성 리스크 최근",
+      "mustReviewTerms": ["NCR", "PF", "발행어음", "초대형 IB", "단기금융업 인가", "금융위 인가", "증권선물위원회 제재안", "IMA", "유동성", "신용융자", "단기자금", "충당금", "수요예측"]
+    },
+    {
+      "category": "CAT5",
+      "label": "IT·정보보호",
+      "base": "증권사 전산장애 개인정보 유출 보안 최근",
+      "expansion": "증권사 MTS HTS 장애 전산오류 해킹 망분리 개인정보보호 최근",
+      "mustReviewTerms": ["MTS", "HTS", "전산장애", "전산오류", "해킹", "DDoS", "개인정보", "망분리", "장애 보상"]
+    },
+    {
+      "category": "CAT6",
+      "label": "법규·제도 변경",
+      "base": "자본시장법 개정 금감원 고시 지침 최근",
+      "expansion": "금융투자업규정 자본시장법 시행령 입법예고 광고규정 모범규준 표준내부통제기준 최근",
+      "mustReviewTerms": ["자본시장법", "금융투자업규정", "시행령", "입법예고", "고시", "지침", "모범규준", "표준내부통제기준", "제재 절차"]
+    }
+  ],
+  "coverageGuardrails": [
+    "Include audit-relevant advertising, ETF, ELW, covered-call, monthly-distribution, guaranteed-return, and unrealized-return-rate items even when they do not mention 불완전판매.",
+    "Include single-stock leveraged ETF employee-trading restrictions, financial investment company standard internal control rules, and KOFIA circular items even when they do not mention 금감원.",
+    "Include securities-firm new-business authorization delays linked to enforcement or internal-control risk, including 발행어음, 초대형 IB, 단기금융업 인가, 금융위 인가, and 증권선물위원회 제재안 items.",
+    "Include captive business, bond demand forecasting, fake demand, eligibility failure, profit adjustment, and 경영유의 items even when they do not mention 내부통제.",
+    "Include 내부감사, 감사위원, 상임감사, 감사본부, 준법감시, 소비자보호, 내부통제위원회 items when they involve a securities firm or financial investment company.",
+    "Include 영업점, 지점, 거점점포, 상품판매 프로세스, 판매자료, 녹취, 설명의무 items when the article describes inspection, enforcement, or sales-conduct risk.",
+    "Reverse-search distinctive phrases from high-signal candidates together with 금감원 and 증권사 to find the best original publisher URL and same-event duplicates.",
+    "Do not finalize a 0-item briefing until every dateSpecificFallbackTemplates query has been run for the reportDate.",
+    "Exclude only for clear reasons: outside the window, no verifiable published time, duplicate same-event article, not audit relevant, or no real publisher URL."
+  ]
+}

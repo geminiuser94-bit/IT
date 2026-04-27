@@ -1,0 +1,44 @@
+name: Send audit briefing email
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'preview_email.html'
+      - 'articles.json'
+      - 'classified.json'
+      - 'build_email.js'
+      - 'validate_outputs.js'
+      - 'lib/**'
+      - 'send_email.js'
+      - 'package*.json'
+  workflow_dispatch:
+
+jobs:
+  send-email:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ./package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate generated outputs
+        run: npm run validate
+
+      - name: Send email
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT: ${{ secrets.RECIPIENT }}
+        run: node send_email.js
